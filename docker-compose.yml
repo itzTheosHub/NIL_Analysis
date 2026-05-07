@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 7467
+      POSTGRES_DB: nil_analysis
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+      - postgres_data:/var/lib/postgresql/data 
+    ports:
+      - "5432:5432"
+
+    
+  app:
+    build: .
+    ports:
+      - "8501:8501"
+    depends_on:
+      - db
+    env_file:
+    - .env.docker
+
+volumes:
+  postgres_data:
